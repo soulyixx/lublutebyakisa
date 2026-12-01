@@ -1,0 +1,118 @@
+/* ===== ЦВЕТА И ШРИФТЫ ===== */
+:root{
+  --bg:#151519;            /* глубокий графит */
+  --bg-secondary:#1D1D24;  /* тёмно-серый */
+  --surface:#25252D;       /* рамки фото, плашки */
+  --bg-2:var(--surface);
+  --accent:#D6AEBB;        /* приглушённый нежно-розовый */
+  --accent-blue:#9EADBF;   /* серо-голубой */
+  --accent-soft:#D6AEBB;   /* заголовки */
+  --text-primary:#F0EDF0;
+  --text-secondary:#AAA5AE;
+  --white:var(--text-primary);
+  --muted:var(--text-secondary);
+  --grey:#2c2c35;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--white);font:300 1.05rem/1.85 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto;position:relative}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 50vmax at 8% 0%,rgba(214,174,187,.10),transparent 65%),radial-gradient(60vmax 60vmax at 95% 40%,rgba(158,173,191,.10),transparent 65%),radial-gradient(80vmax 60vmax at 40% 105%,rgba(37,37,45,.9),transparent 70%),var(--bg)}
+
+/* ===== ПЕРВЫЙ ЭКРАН ===== */
+.hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;position:relative}
+.hero-sub{font:italic 400 clamp(1.1rem,3.5vw,1.5rem)/1.4 var(--serif);color:var(--muted);margin-bottom:1rem}
+.hero-title{text-shadow:0 0 40px rgba(214,174,187,.18);font:400 clamp(3rem,13vw,8rem)/1.05 var(--serif);letter-spacing:.01em}
+.scroll-hint{position:absolute;bottom:max(2rem,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.6rem;color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.04em}
+.scroll-hint svg{animation:bob 1.8s ease-in-out infinite;color:var(--accent-soft)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.intro{opacity:0;animation:in 1.4s ease forwards}
+.hero-sub.intro{animation-delay:.2s}.hero-title.intro{animation-delay:.9s}.scroll-hint.intro{animation-delay:2s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ===== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ===== */
+.reveal{opacity:0;transform:translate3d(0,14px,0);will-change:opacity,transform;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none;will-change:auto}
+
+/* ===== ПИСЬМО ===== */
+.block{max-width:34rem;margin:0 auto;padding:6rem 1.5rem}
+.block h2{font:italic 400 clamp(1.8rem,5.5vw,2.6rem)/1.25 var(--serif);color:var(--accent-soft);margin-bottom:1.6rem}
+.block p{margin-bottom:1.4rem}
+.quote{font:italic 400 clamp(1.5rem,5vw,2.1rem)/1.4 var(--serif);color:var(--white);padding-left:1.2rem;border-left:1px solid var(--accent)}
+.divider{text-align:center;color:var(--accent);margin-top:2.5rem;display:flex;align-items:center;gap:1rem}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(214,174,187,.35),transparent)}
+.divider i{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ===== ФОТО: рамка подстраивается под пропорции снимка ===== */
+.photo{width:min(86vw,30rem);margin:1rem auto 1.5rem;padding:.55rem;background:var(--bg-2);border:1px solid rgba(214,174,187,.20);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px rgba(214,174,187,.05)}
+.photo img{display:block;width:100%;height:auto;border-radius:16px;background:var(--grey);-webkit-user-drag:none}
+.photo figcaption{font:italic 400 1.05rem/1.4 var(--serif);color:var(--muted);text-align:center;padding:.7rem .5rem .3rem}
+.photo.missing{min-height:16rem;display:grid;place-items:center;border-style:dashed}
+.photo.missing img{display:none}
+.photo.missing::before{content:attr(data-path);color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
+@media(min-width:800px){
+  .photo{transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+  .photo.left{margin-left:calc(50% - 26rem)}.photo.right{margin-right:calc(50% - 26rem)}
+  .photo.in:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 50px rgba(214,174,187,.10)}
+}
+
+/* ===== ФИНАЛ ===== */
+.finale{padding:3rem 0 5rem;text-align:center;overflow:hidden}
+#heart3d{display:block;width:min(100%,640px);aspect-ratio:1;margin:0 auto}
+.finale-title{font:400 clamp(2.1rem,7vw,4rem)/1.2 var(--serif);color:var(--accent-soft);padding:0 1.5rem;margin:-1rem auto 1rem;max-width:44rem;}
+.finale .block{text-align:center;padding:2rem 1.5rem 3rem}
+.gallery{columns:2;column-gap:.8rem;max-width:68rem;margin:0 auto;padding:0 .8rem;text-align:left}
+@media(min-width:700px){.gallery{columns:3;column-gap:1.1rem;padding:0 1.5rem}}
+.gallery .photo{width:100%;margin:0 0 .8rem;padding:.35rem;border-radius:16px;break-inside:avoid;transition:opacity .9s ease,transform .5s ease}
+.gallery .photo img{border-radius:12px}
+.gallery .photo.missing{min-height:0;aspect-ratio:var(--r,4/5)}
+@media(hover:hover){.gallery .photo.in:hover{transform:scale(1.025);z-index:2}}
+.final-line{font:italic 400 clamp(1.8rem,6vw,3rem)/1.3 var(--serif);color:var(--white);margin:6rem 1.5rem 0;color:var(--accent-soft)}
+
+/* ===== МУЗЫКА ===== */
+.music{position:fixed;top:max(1rem,env(safe-area-inset-top));right:1rem;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid rgba(214,174,187,.35);background:rgba(37,37,45,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--accent-soft);font-size:1.2rem;cursor:pointer;transition:.3s}
+.music[aria-pressed=true]{background:var(--accent);color:var(--bg);box-shadow:0 0 22px rgba(214,174,187,.35)}
+:focus-visible{outline:2px solid var(--accent-soft);outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.intro{opacity:1;transform:none}
+}
+
+/* ===== ФОНОВЫЕ СЕРДЕЧКИ И ЗВЁЗДОЧКИ ===== */
+.decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.decor span{position:absolute;display:block;opacity:.4;will-change:transform;animation:floaty var(--d,14s) ease-in-out var(--dl,0s) infinite alternate}
+.decor svg{display:block;width:100%;height:100%;fill:currentColor}
+@keyframes floaty{from{transform:translate3d(0,0,0) rotate(var(--r0,-8deg))}to{transform:translate3d(var(--dx,10px),-26px,0) rotate(var(--r1,8deg))}}
+.photo{-webkit-transform:translateZ(0)}
+.block,.finale-title,.final-line{-webkit-hyphens:manual}
+.finale{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+
+/* ===== iPad (портрет) ===== */
+@media (min-width:744px) and (max-width:1100px) and (orientation:portrait){
+  body{font-size:1.2rem;line-height:1.9}
+  .block{max-width:40rem;padding:7rem 2.5rem}
+  .photo{width:min(78vw,36rem);padding:.7rem;border-radius:26px}
+  .photo.left{margin-left:8vw}.photo.right{margin-right:8vw}
+  .gallery{columns:2;column-gap:1.3rem;padding:0 2rem}
+  .gallery .photo{margin-bottom:1.3rem}
+  #heart3d{width:min(92%,640px)}
+  .music{width:52px;height:52px;top:max(1.2rem,env(safe-area-inset-top));right:1.4rem;font-size:1.4rem}
+  .scroll-hint{font-size:1rem}
+}
+/* ===== iPad (альбом) ===== */
+@media (min-width:900px) and (max-width:1400px) and (orientation:landscape) and (hover:none),
+       (min-width:1000px) and (max-width:1400px) and (orientation:landscape) and (pointer:coarse){
+  body{font-size:1.15rem}
+  .hero-title{font-size:clamp(4rem,10vw,7rem)}
+  .block{max-width:42rem;padding:6rem 2rem}
+  .photo{width:min(54vw,32rem)}
+  .photo.left{margin-left:max(3rem,calc(50% - 30rem))}.photo.right{margin-right:max(3rem,calc(50% - 30rem))}
+  .gallery{columns:3;column-gap:1.3rem;padding:0 2.5rem}
+  #heart3d{width:min(70vh,560px)}
+  .music{width:52px;height:52px;right:max(1.4rem,env(safe-area-inset-right))}
+}
+/* Сенсорные экраны: без «залипающего» hover */
+@media (hover:none){.photo.in:hover,.gallery .photo.in:hover{transform:none}}
